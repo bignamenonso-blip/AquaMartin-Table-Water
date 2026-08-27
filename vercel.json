@@ -1,5 +1,13 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/AquaMartin.html" }
+  "version": 2,
+  "builds": [
+    { "src": "AquaMartin.html", "use": "@vercel/static" },
+    { "src": "server.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/server.js" },
+    { "src": "/", "dest": "/AquaMartin.html" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/server.js" }
   ]
 }
