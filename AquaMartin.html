@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>AquaMartin Table Water | Pure water, delivered</title>
+	<meta name="description" content="AquaMartin Table Water delivers pure, cold and refreshing water to your home or workplace.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+	<style>
+		/* Design tokens used throughout the page. */
+		:root { --navy:#082c45; --ink:#102b3c; --sky:#dff5fa; --aqua:#20b8c5; --orange:#f08b48; --cream:#f8fbfa; --muted:#68808d; --line:#d8e6e9; --white:#fff; }
+		/* Keep sizing predictable and make form controls inherit the page font. */
+		* { box-sizing:border-box; }
+		html { scroll-behavior:smooth; }
+		body { margin:0; color:var(--ink); background:var(--cream); font:15px/1.5 'DM Sans',sans-serif; }
+		h1,h2,h3,p { margin:0; } h1,h2,h3 { font-family:'Space Grotesk',sans-serif; letter-spacing:0; }
+		button,input,select,textarea { font:inherit; } button { cursor:pointer; }
+		.topbar { background:var(--navy); color:#dff5fa; font-size:12px; letter-spacing:.03em; padding:9px 6vw; display:flex; justify-content:space-between; }
+		.topbar a { color:#fff; text-decoration:none; }
+		header { background:var(--white); border-bottom:1px solid var(--line); padding:18px 6vw; display:flex; align-items:center; justify-content:space-between; gap:25px; position:sticky; top:0; z-index:4; }
+		.brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--navy); font-family:'Space Grotesk'; font-weight:700; font-size:19px; }
+		.brand-mark { background:var(--aqua); color:white; width:34px; height:34px; display:grid; place-items:center; border-radius:50% 50% 50% 5px; transform:rotate(-12deg); font-size:18px; }
+		.brand-mark span { transform:rotate(12deg); }
+		nav { display:flex; gap:28px; } nav a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; } nav a:hover { color:var(--navy); }
+		.cart-btn,.primary,.secondary,.ghost { border:0; border-radius:5px; padding:12px 18px; font-weight:700; transition:transform .2s,box-shadow .2s; } .cart-btn:hover,.primary:hover,.secondary:hover { transform:translateY(-2px); }
+		.cart-btn { background:var(--sky); color:var(--navy); } .cart-count { background:var(--orange); color:#fff; border-radius:50%; padding:2px 7px; margin-left:6px; font-size:12px; }
+		.hero { background:var(--navy); color:#fff; min-height:455px; padding:78px 6vw 65px; position:relative; overflow:hidden; display:flex; align-items:center; }
+		.hero:after { content:''; position:absolute; width:560px; height:560px; border:1px solid rgba(32,184,197,.35); border-radius:50%; right:-150px; top:-130px; box-shadow:0 0 0 32px rgba(32,184,197,.04),0 0 0 90px rgba(32,184,197,.035); }
+		.hero-copy { max-width:620px; position:relative; z-index:1; } .eyebrow { color:#77e1e4; font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; margin-bottom:18px; }
+		.hero h1 { font-size:clamp(42px,6vw,78px); line-height:1.02; max-width:670px; margin-bottom:22px; } .hero h1 em { color:#64d8dc; font-style:normal; }
+		.hero p { color:#c5d8dd; max-width:485px; font-size:17px; } .hero-actions { margin-top:31px; display:flex; gap:12px; flex-wrap:wrap; }
+		.primary { background:var(--orange); color:#fff; box-shadow:0 8px 24px rgba(240,139,72,.24); } .secondary { background:var(--aqua); color:var(--navy); } .ghost { background:transparent; border:1px solid #5b8090; color:#fff; }
+		main { max-width:1240px; margin:auto; padding:70px 6vw; } .section-head { display:flex; justify-content:space-between; align-items:end; margin-bottom:28px; gap:20px; } .section-head h2 { font-size:32px; color:var(--navy); } .section-head p { color:var(--muted); max-width:430px; }
+		.products { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; } .product { background:#fff; border:1px solid var(--line); padding:25px; position:relative; min-height:260px; } .product-bottle { height:96px; width:42px; margin-bottom:22px; border:4px solid #9bdce1; border-top-width:12px; border-radius:8px 8px 14px 14px; background:linear-gradient(90deg,#efffff,#b8edf0); position:relative; } .product-bottle:after { content:''; position:absolute; height:9px; width:18px; background:var(--navy); top:-18px; left:8px; border-radius:3px 3px 0 0; }
+		.product h3 { color:var(--navy); font-size:20px; margin-bottom:5px; } .product p { color:var(--muted); font-size:13px; max-width:190px; } .product-footer { display:flex; justify-content:space-between; align-items:center; margin-top:19px; } .price { font-weight:700; color:var(--orange); font-size:18px; } .add { background:var(--navy); color:white; border:0; border-radius:4px; padding:9px 13px; font-weight:700; }
+		.feature-band { background:var(--sky); display:grid; grid-template-columns:repeat(3,1fr); padding:37px 6vw; gap:32px; } .feature { display:flex; gap:14px; align-items:flex-start; } .feature-icon { color:var(--aqua); font-size:24px; font-weight:700; } .feature strong { display:block; color:var(--navy); margin-bottom:3px; } .feature span { color:var(--muted); font-size:13px; }
+		.track-panel { display:grid; grid-template-columns:1fr 1fr; gap:45px; align-items:center; } .track-panel h2 { font-size:36px; color:var(--navy); margin-bottom:12px; } .track-panel p { color:var(--muted); } .track-form { display:flex; gap:8px; margin-top:22px; } input,select,textarea { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:4px; padding:12px 13px; width:100%; outline-color:var(--aqua); } .track-form button { white-space:nowrap; }
+		.status-box { background:#fff; border:1px solid var(--line); padding:26px; } .status-top { display:flex; justify-content:space-between; gap:10px; } .status-badge { color:#127b75; background:#def7ef; border-radius:20px; padding:5px 10px; font-size:12px; font-weight:700; height:max-content; } .progress { height:7px; background:#e8f0f1; margin:27px 0 11px; } .progress i { display:block; width:55%; height:100%; background:var(--aqua); } .steps { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }
+		footer { background:var(--navy); color:#d8e9ed; padding:32px 6vw; display:flex; justify-content:space-between; gap:25px; align-items:center; } footer .brand { color:#fff; } footer p { font-size:13px; }
+		.drawer-backdrop { display:none; position:fixed; inset:0; background:rgba(8,44,69,.45); z-index:8; } .drawer { position:fixed; z-index:9; right:0; top:0; bottom:0; width:min(560px,100%); background:#f8fbfa; padding:30px; overflow:auto; transform:translateX(100%); transition:transform .25s; } .drawer.open { transform:translateX(0); } .drawer-backdrop.open { display:block; } .drawer-head { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:22px; } .close { background:none; border:0; font-size:24px; color:var(--muted); } .order-item { display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line); } .order-item small { display:block; color:var(--muted); } .quantity { display:flex; align-items:center; gap:9px; } .quantity button { border:1px solid var(--line); background:#fff; width:26px; height:26px; border-radius:3px; } .total { display:flex; justify-content:space-between; padding:20px 0; font-weight:700; color:var(--navy); font-size:19px; } .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .full { grid-column:1/-1; } .form-label { display:block; font-size:12px; color:var(--muted); font-weight:700; margin:14px 0 5px; } .notice { background:#fff4df; color:#79541e; padding:12px; font-size:12px; margin-top:15px; } .admin-table { width:100%; border-collapse:collapse; font-size:12px; margin-top:25px; } .admin-table th,.admin-table td { text-align:left; padding:11px 7px; border-bottom:1px solid var(--line); } .admin-table th { color:var(--muted); font-weight:600; } .admin-table select { padding:6px; font-size:12px; } .empty { color:var(--muted); padding:18px 0; }
+		/* Reveal animation applied to the hero and product cards. */
+		.reveal { animation:rise .6s ease both; } @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+		@media (max-width:700px) { .topbar { padding:8px 5vw; } .topbar span { display:none; } header { padding:14px 5vw; } nav { display:none; } .hero { padding:58px 5vw; min-height:500px; } .hero h1 { font-size:48px; } main { padding:52px 5vw; } .products,.feature-band,.track-panel { grid-template-columns:1fr; } .feature-band { padding:30px 5vw; gap:20px; } .section-head { display:block; } .section-head h2 { margin-bottom:8px; } footer { display:block; padding:28px 5vw; } footer p { margin-top:15px; } .form-grid { grid-template-columns:1fr; } .full { grid-column:auto; } .drawer { padding:22px; } }
+	</style>
+</head>
+<body>
+	<!-- Utility bar with the main email and phone contact. -->
+	<div class="topbar"><span>PURE WATER. HONEST SERVICE. EVERY DAY.</span><a href="mailto:Aquamartintablewater@gmail.com">Aquamartintablewater@gmail.com</a><a href="tel:+2348169661333">Call us: +234 816 966 1333</a></div>
+	<!-- Sticky navigation and order drawer trigger. -->
+	<header><a class="brand" href="#top"><span class="brand-mark"><span>⌁</span></span>AquaMartin</a><nav><a href="#products">Water range</a><a href="#track">Track order</a><a href="#contact">Contact</a></nav><button class="cart-btn" id="openCart">Order water <span class="cart-count" id="cartCount">0</span></button></header>
+	<!-- Main brand message and primary actions. -->
+	<section class="hero" id="top"><div class="hero-copy reveal"><div class="eyebrow">AquaMartin Table Water</div><h1>Pure water for <em>every table.</em></h1><p>Sealed at source, carefully handled, and delivered cold to homes, offices, and events across the city.</p><div class="hero-actions"><a class="primary" href="#products" style="text-decoration:none">Shop water</a><a class="ghost" href="#track" style="text-decoration:none">Track an order</a></div></div></section>
+	<!-- Service promises shown between the hero and product list. -->
+	<section class="feature-band"><div class="feature"><div class="feature-icon">✦</div><div><strong>Certified purity</strong><span>Filtered and quality checked at our factory.</span></div></div><div class="feature"><div class="feature-icon">◷</div><div><strong>Same-day delivery</strong><span>Fresh cases delivered when you need them.</span></div></div><div class="feature"><div class="feature-icon">⌂</div><div><strong>To your exact door</strong><span>Share your house or factory location with ease.</span></div></div></section>
+	<!-- Product cards are generated from the products array below. -->
+	<main>
+		<div class="section-head" id="products"><div><div class="eyebrow" style="color:var(--orange);margin-bottom:8px">The essentials</div><h2>Choose your water</h2></div><p>Stock up for the week or send a case straight to your workplace.</p></div>
+		<div class="products" id="productGrid"></div>
+	</main>
+	<!-- Tracking form and status display for saved orders. -->
+	<section id="track" style="background:#edf7f5"><main><div class="track-panel"><div><div class="eyebrow" style="color:var(--orange);margin-bottom:8px">In safe hands</div><h2>Know where your water is.</h2><p>Enter your order number to see the latest delivery update from our dispatch team.</p><div class="track-form"><input id="trackInput" placeholder="e.g. AM-24081" aria-label="Order number"><button class="secondary" id="trackButton">Track</button></div><p id="trackMessage" style="font-size:12px;margin-top:10px"></p></div><div class="status-box" id="statusBox"><div class="status-top"><div><small style="color:var(--muted)">DEMO ORDER</small><h3 id="statusId">AM-24081</h3></div><span class="status-badge" id="statusBadge">On the way</span></div><div class="progress"><i></i></div><div class="steps"><span>Confirmed</span><span>Prepared</span><span>On the way</span><span>Delivered</span></div></div></div></main></section>
+	<!-- Footer contact details, including both James phone numbers. -->
+	<footer id="contact"><div><a class="brand" href="#top"><span class="brand-mark"><span>⌁</span></span>AquaMartin</a><p>Pure water, delivered with care.</p></div><div><p>Official email: <a href="mailto:Aquamartintablewater@gmail.com" style="color:#77e1e4">Aquamartintablewater@gmail.com</a></p><p>Company: <a href="tel:+2348169661333" style="color:#77e1e4">+234 816 966 1333</a> · <a href="tel:+2347025762715" style="color:#77e1e4">+234 702 576 2715</a></p><p>Factory delivery: <a href="mailto:Aquamartintablewater@gmail.com" style="color:#77e1e4">Email factory</a></p><p>Senior driver Barnabas: <a href="tel:+2348140529937" style="color:#77e1e4">+234 814 052 9937</a> · <a href="tel:+2349022670293" style="color:#77e1e4">+234 902 267 0293</a></p><p>Second driver James: <a href="tel:+2349046256487" style="color:#77e1e4">+234 904 625 6487</a> · <a href="tel:+2347080971299" style="color:#77e1e4">+234 708 097 1299</a></p></div></footer>
+
+	<!-- Order drawer: customer form, cart contents, and browser-only admin view. -->
+	<div class="drawer-backdrop" id="backdrop"></div><aside class="drawer" id="drawer" aria-label="Order water"><div class="drawer-head"><h2>Build your order</h2><button class="close" id="closeCart" aria-label="Close">×</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="total">₦0.00</span></div><form id="orderForm"><h3 style="color:var(--navy)">Delivery details</h3><label class="form-label">Your name</label><input id="customerName" required placeholder="Full name"><div class="form-grid"><div><label class="form-label">Phone number</label><input id="customerPhone" required type="tel" placeholder="080 0000 0000"></div><div><label class="form-label">Delivery type</label><select id="deliveryType"><option>Home</option><option>Office</option><option>Factory</option><option>Event venue</option></select></div></div><label class="form-label">Exact house / factory location</label><textarea id="address" required rows="3" placeholder="House number, street, landmark or factory name"></textarea><label class="form-label">Delivery note (optional)</label><input id="note" placeholder="Gate code, preferred time..."><div class="notice">Orders are stored by the AquaMartin backend for dispatch.</div><button class="primary" style="width:100%;margin-top:18px" type="submit">Place order</button></form><div id="confirmation" style="display:none"></div><section id="adminSection"><h3 style="color:var(--navy);margin-top:40px">Dispatch orders</h3><p style="font-size:12px;color:var(--muted)">Update delivery status or edit the website content below.</p><div id="adminTable"></div><div style="margin-top:25px"><h3 style="color:var(--navy)">Website content</h3><p style="font-size:12px;color:var(--muted);margin:5px 0 10px">Edit JSON to change text, products, prices, contacts, and currency.</p><textarea id="siteEditor" spellcheck="false" aria-label="Website content JSON" style="min-height:270px;font:12px/1.5 monospace"></textarea><button class="secondary" id="saveSite" type="button" style="margin-top:10px">Save website content</button><p id="editorMessage" style="color:#127b75;font-size:12px;margin-top:8px"></p></div></section></aside>
+	<script>
+		/* Product catalog used to render cards and calculate order totals. */
+		let siteContent = { brand:'AquaMartin', tagline:'Pure water, delivered with care.', email:'Aquamartintablewater@gmail.com', phones:[], hero:{}, products:[], currency:'NGN' };
+		let products = siteContent.products;
+		/* The backend is the source of truth for all editable site content. */
+		const siteEndpoint = '/api/site';
+		const ordersEndpoint = '/api/orders';
+		/* Defaults keep the page usable when opened as a static file. */
+		const defaultProducts = [
+			{ id:'500ml', name:'Pure 500ml', detail:'24 bottles per case', price:18 },
+			{ id:'750ml', name:'Pure 750ml', detail:'12 bottles per case', price:16 },
+			{ id:'15l', name:'Family 1.5L', detail:'6 bottles per case', price:20 }
+		];
+		products = defaultProducts;
+		let currency = siteContent.currency;
+		let cart = JSON.parse(localStorage.getItem('am_cart') || '{}');
+		const orders = () => JSON.parse(localStorage.getItem('am_orders') || '[]');
+		const saveOrders = value => localStorage.setItem('am_orders', JSON.stringify(value));
+		const money = value => new Intl.NumberFormat('en-NG', { style:'currency', currency, currencyDisplay:'symbol' }).format(value);
+		async function loadSiteContent() {
+			try {
+				const response = await fetch(siteEndpoint, { headers:{ Accept:'application/json' } });
+				if (!response.ok) throw new Error(`Site request failed: ${response.status}`);
+				siteContent = await response.json(); products = siteContent.products; currency = siteContent.currency;
+				document.title = `${siteContent.brand} Table Water | Pure water, delivered`;
+				document.querySelectorAll('.brand').forEach(item => item.lastChild.textContent = siteContent.brand);
+				document.querySelector('.hero .eyebrow').textContent = siteContent.hero.eyebrow;
+				document.querySelector('.hero h1').innerHTML = siteContent.hero.title;
+				document.querySelector('.hero p').textContent = siteContent.hero.description;
+				document.querySelectorAll('a[href^="mailto:"]').forEach(link => { link.href = `mailto:${siteContent.email}`; if (link.textContent.includes('@')) link.textContent = siteContent.email; });
+				if (siteContent.phones.length) document.querySelectorAll('a[href^="tel:"]').forEach((link, index) => { if (index < 2) { link.href = `tel:${siteContent.phones[index].replace(/\s/g, '')}`; link.textContent = siteContent.phones[index]; } });
+				document.querySelectorAll('footer p')[0].textContent = siteContent.tagline;
+				await loadOrdersFromBackend();
+			} catch (error) {
+				console.warn('AquaMartin backend is unavailable:', error.message);
+			}
+		}
+		async function loadOrdersFromBackend() { try { const response = await fetch(ordersEndpoint); if (response.ok) saveOrders(await response.json()); } catch (error) {} }
+		/* Render the catalog from one source of truth. */
+		function renderProducts() { document.getElementById('productGrid').innerHTML = products.map(product => `<article class="product reveal"><div class="product-bottle"></div><h3>${product.name}</h3><p>${product.detail}</p><div class="product-footer"><span class="price">${money(product.price)}</span><button class="add" data-add="${product.id}">Add to order</button></div></article>`).join(''); }
+		/* Refresh cart contents, count, total, persistence, and dispatch view. */
+		function renderCart() {
+			const entries = products.filter(product => cart[product.id]); const count = Object.values(cart).reduce((a,b) => a+b, 0); const total = entries.reduce((sum,p) => sum + p.price * cart[p.id], 0);
+			document.getElementById('cartCount').textContent = count; document.getElementById('total').textContent = money(total);
+			document.getElementById('cartItems').innerHTML = entries.length ? entries.map(p => `<div class="order-item"><div><strong>${p.name}</strong><small>${money(p.price)} / case</small></div><div class="quantity"><button data-minus="${p.id}">−</button><b>${cart[p.id]}</b><button data-plus="${p.id}">+</button></div></div>`).join('') : '<p class="empty">Your order is empty. Add a case of fresh water to begin.</p>';
+			localStorage.setItem('am_cart', JSON.stringify(cart)); renderAdmin();
+		}
+		/* Render locally stored orders so they can be updated or contacted. */
+		function renderAdmin() { const list = orders(); document.getElementById('adminTable').innerHTML = list.length ? `<table class="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Actions</th></tr></thead><tbody>${list.map((order,index) => `<tr><td><strong>${order.id}</strong><br><small>${order.created}</small></td><td>${order.name}<br><small>${order.type}</small></td><td><select data-status="${index}"><option ${order.status==='Confirmed'?'selected':''}>Confirmed</option><option ${order.status==='Prepared'?'selected':''}>Prepared</option><option ${order.status==='On the way'?'selected':''}>On the way</option><option ${order.status==='Delivered'?'selected':''}>Delivered</option></select></td><td><a href="tel:${order.phone}" title="Call customer">☎</a> <a href="tel:+2348140529937" title="Call senior driver Barnabas">B</a> <a href="mailto:Aquamartintablewater@gmail.com?subject=Order ${order.id} delivery&body=${encodeURIComponent(order.address)}" title="Email factory">✉</a></td></tr>`).join('')}</tbody></table>` : '<p class="empty">New orders will appear here for dispatch.</p>'; }
+		/* Open and close the slide-out order drawer. */
+		function openDrawer() { document.getElementById('drawer').classList.add('open'); document.getElementById('backdrop').classList.add('open'); }
+		function closeDrawer() { document.getElementById('drawer').classList.remove('open'); document.getElementById('backdrop').classList.remove('open'); }
+		/* Initialize the page after loading the backend-controlled currency. */
+		loadSiteContent().finally(() => { document.getElementById('siteEditor').value = JSON.stringify(siteContent, null, 2); renderProducts(); renderCart(); });
+		/* Keep the local cart responsive while orders and content live on the server. */
+		document.addEventListener('click', event => { const add = event.target.dataset.add, plus = event.target.dataset.plus, minus = event.target.dataset.minus; if (add) { cart[add]=(cart[add]||0)+1; renderCart(); openDrawer(); } if (plus) { cart[plus]++; renderCart(); } if (minus) { cart[minus]--; if (!cart[minus]) delete cart[minus]; renderCart(); } });
+		/* Wire drawer controls, order submission, tracking, and status updates. */
+		document.getElementById('openCart').onclick=openDrawer; document.getElementById('closeCart').onclick=closeDrawer; document.getElementById('backdrop').onclick=closeDrawer;
+		document.getElementById('orderForm').onsubmit = async event => { event.preventDefault(); if (!Object.keys(cart).length) return alert('Please add water to your order first.'); const id = `AM-${String(Date.now()).slice(-5)}`; const order = { id, name:customerName.value, phone:customerPhone.value, type:deliveryType.value, address:address.value, note:note.value, status:'Confirmed', created:new Date().toLocaleDateString() }; try { const response = await fetch(ordersEndpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(order) }); if (!response.ok) throw new Error('Order could not be saved'); } catch (error) { saveOrders([order,...orders()]); } cart={}; renderCart(); event.target.style.display='none'; confirmation.style.display='block'; confirmation.innerHTML=`<div class="status-box" style="margin-top:20px"><span class="status-badge">Order confirmed</span><h3 style="color:var(--navy);margin:12px 0 5px">${id}</h3><p style="color:var(--muted);font-size:13px">We have your delivery location. Keep this number to track your order.</p><button class="secondary" style="margin-top:16px" onclick="trackOrder('${id}')">View tracking</button></div>`; trackOrder(id); };
+		function trackOrder(id) { const order=orders().find(item=>item.id.toLowerCase()===id.toLowerCase()); trackMessage.textContent=order ? `Latest update: ${order.status}. Delivery to ${order.type.toLowerCase()} location.` : 'We could not find that order number.'; if(order){statusId.textContent=order.id; statusBadge.textContent=order.status; const widths={Confirmed:'18%',Prepared:'40%','On the way':'70%',Delivered:'100%'}; document.querySelector('.progress i').style.width=widths[order.status];} }
+		trackButton.onclick=()=>trackOrder(trackInput.value); document.querySelector('#adminTable').addEventListener('change', async event => { if(event.target.dataset.status!==undefined){ const list=orders(); const order=list[event.target.dataset.status]; order.status=event.target.value; saveOrders(list); try { await fetch(`${ordersEndpoint}/${encodeURIComponent(order.id)}`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({status:order.status}) }); } catch (error) {} renderAdmin(); } });
+		document.getElementById('saveSite').onclick = async () => { const message = document.getElementById('editorMessage'); try { const content = JSON.parse(document.getElementById('siteEditor').value); const response = await fetch(siteEndpoint, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(content) }); if (!response.ok) throw new Error('Save failed'); siteContent=content; products=content.products; currency=content.currency; renderProducts(); message.textContent='Website content saved.'; } catch (error) { message.textContent=`Could not save: ${error.message}`; } };
+	</script>
+</body>
+</html>

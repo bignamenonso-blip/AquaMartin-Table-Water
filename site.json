@@ -1,0 +1,17 @@
+{
+  "brand": "AquaMartin",
+  "tagline": "Pure water, delivered with care.",
+  "email": "Aquamartintablewater@gmail.com",
+  "phones": ["+234 816 966 1333", "+234 702 576 2715"],
+  "hero": {
+    "eyebrow": "AquaMartin Table Water",
+    "title": "Pure water for <em>every table.</em>",
+    "description": "Sealed at source, carefully handled, and delivered cold to homes, offices, and events across the city."
+  },
+  "products": [
+    { "id": "500ml", "name": "Pure 500ml", "detail": "24 bottles per case", "price": 18 },
+    { "id": "750ml", "name": "Pure 750ml", "detail": "12 bottles per case", "price": 16 },
+    { "id": "15l", "name": "Family 1.5L", "detail": "6 bottles per case", "price": 20 }
+  ],
+  "currency": "NGN"
+}
