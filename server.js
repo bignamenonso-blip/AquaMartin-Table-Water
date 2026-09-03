@@ -74,7 +74,7 @@ function requestBody(request) {
   });
 }
 
-const server = http.createServer(async (request, response) => {
+async function handler(request, response) {
   const url = new URL(request.url, `http://${request.headers.host}`);
   try {
     if (url.pathname === '/api/site' && request.method === 'GET') return send(response, 200, readJson(contentFile, {}));
@@ -138,6 +138,7 @@ const server = http.createServer(async (request, response) => {
     }
     send(response, 404, { error: 'Not found' });
   } catch (error) { send(response, 400, { error: error.message }); }
-});
+}
 
-server.listen(port, () => console.log(`AquaMartin backend running at http://localhost:${port}`));
+if (process.env.VERCEL) module.exports = handler;
+else http.createServer(handler).listen(port, () => console.log(`AquaMartin backend running at http://localhost:${port}`));
