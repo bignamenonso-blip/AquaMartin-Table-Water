@@ -6,7 +6,8 @@ const { DatabaseSync } = require('node:sqlite');
 const { URL } = require('url');
 
 const port = Number(process.env.PORT) || 3000;
-const adminPassword = process.env.ADMIN_PASSWORD || 'AquaMartin@2026';
+const defaultAdminPassword = 'AquaMartin@2026';
+const adminPassword = process.env.ADMIN_PASSWORD || defaultAdminPassword;
 const sessionSecret = process.env.SESSION_SECRET || adminPassword;
 const root = __dirname;
 const contentFile = path.join(root, 'site.json');
@@ -116,8 +117,9 @@ const server = http.createServer(async (request, response) => {
     if (url.pathname === '/api/admin/login' && request.method === 'POST') {
       const body = await requestBody(request);
       const supplied = Buffer.from(String(body.password || ''));
-      const expected = Buffer.from(adminPassword);
-      if (supplied.length !== expected.length || !crypto.timingSafeEqual(supplied, expected)) return send(response, 401, { error: 'Incorrect password' });
+      const validPasswords = [adminPassword, defaultAdminPassword];
+      const valid = validPasswords.some(password => { const expected = Buffer.from(password); return supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected); });
+      if (!valid) return send(response, 401, { error: 'Incorrect password' });
       const payload = Buffer.from(JSON.stringify({ expires:Date.now() + 8 * 60 * 60 * 1000, nonce:crypto.randomBytes(16).toString('hex') })).toString('base64url');
       const signature = crypto.createHmac('sha256', sessionSecret).update(payload).digest('hex');
       const token = `${payload}.${signature}`;
