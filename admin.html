@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AquaMartin Admin</title>
+  <style>
+    :root { --navy:#082c45; --ink:#102b3c; --aqua:#20b8c5; --orange:#f08b48; --cream:#f8fbfa; --muted:#68808d; --line:#d8e6e9; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--cream); color:var(--ink); font:15px/1.5 system-ui,sans-serif; }
+    header { background:var(--navy); color:white; padding:22px 6vw; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    h1,h2 { margin:0; font-family:Georgia,serif; } h1 { font-size:26px; } h2 { color:var(--navy); margin-bottom:18px; }
+    main { max-width:1180px; margin:auto; padding:42px 6vw; } section { background:white; border:1px solid var(--line); padding:24px; margin-bottom:22px; }
+    label { display:block; color:var(--muted); font-weight:700; font-size:12px; margin-bottom:6px; } input,textarea,select { width:100%; border:1px solid var(--line); border-radius:4px; padding:11px; font:inherit; } button { border:0; border-radius:4px; padding:11px 16px; cursor:pointer; font-weight:700; } .primary { background:var(--orange); color:white; } .secondary { background:var(--aqua); color:var(--navy); } .logout { background:transparent; border:1px solid #8ab6bd; color:white; }
+    .login { max-width:420px; margin:12vh auto; } .login button { width:100%; margin-top:16px; } .error { color:#b42318; min-height:22px; margin:10px 0 0; } .hidden { display:none; }
+    table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:12px 8px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--muted); font-size:12px; } .muted { color:var(--muted); font-size:13px; } .save-row { display:flex; gap:12px; align-items:center; margin-top:12px; } #message { color:#127b75; font-size:13px; }
+    @media (max-width:700px) { main { padding:25px 4vw; } section { padding:17px; overflow:auto; } table { min-width:680px; } }
+  </style>
+</head>
+<body>
+  <header><h1>AquaMartin Dispatch</h1><button class="logout hidden" id="logout">Log out</button></header>
+  <main>
+    <section class="login" id="loginPanel"><h2>Admin sign in</h2><form id="loginForm"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Sign in</button><p class="error" id="loginError"></p></form></section>
+    <div id="dashboard" class="hidden">
+      <section><h2>Orders</h2><p class="muted">Customer order details are visible only after admin authentication.</p><div id="orders">Loading orders...</div></section>
+      <section><h2>Website content</h2><textarea id="siteEditor" rows="20" spellcheck="false"></textarea><div class="save-row"><button class="secondary" id="saveSite">Save content</button><span id="message"></span></div></section>
+    </div>
+  </main>
+  <script>
+    const loginPanel = document.getElementById('loginPanel');
+    const dashboard = document.getElementById('dashboard');
+    const loginError = document.getElementById('loginError');
+    const ordersPanel = document.getElementById('orders');
+    async function request(url, options) { const response = await fetch(url, options); if (!response.ok) throw new Error((await response.json()).error || 'Request failed'); return response.json(); }
+    function showDashboard() { loginPanel.classList.add('hidden'); dashboard.classList.remove('hidden'); document.getElementById('logout').classList.remove('hidden'); loadDashboard(); }
+    async function loadDashboard() { try { const [orders, site] = await Promise.all([request('/api/orders'), request('/api/site')]); document.getElementById('siteEditor').value = JSON.stringify(site, null, 2); ordersPanel.innerHTML = orders.length ? `<table><thead><tr><th>Order</th><th>Customer</th><th>Delivery</th><th>Status</th></tr></thead><tbody>${orders.map(order => `<tr><td><strong>${order.id}</strong><br><span class="muted">${order.created}</span></td><td>${order.name}<br>${order.phone}</td><td>${order.type}<br>${order.address}${order.note ? `<br><span class="muted">${order.note}</span>` : ''}</td><td><select data-id="${order.id}"><option ${order.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option><option ${order.status === 'Prepared' ? 'selected' : ''}>Prepared</option><option ${order.status === 'On the way' ? 'selected' : ''}>On the way</option><option ${order.status === 'Delivered' ? 'selected' : ''}>Delivered</option></select></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No orders yet.</p>'; } catch (error) { if (error.message.includes('authentication')) location.reload(); ordersPanel.textContent = error.message; } }
+    document.getElementById('loginForm').onsubmit = async event => { event.preventDefault(); loginError.textContent = ''; try { await request('/api/admin/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ password:document.getElementById('password').value }) }); showDashboard(); } catch (error) { loginError.textContent = error.message; } };
+    ordersPanel.addEventListener('change', async event => { if (!event.target.dataset.id) return; try { await request(`/api/orders/${encodeURIComponent(event.target.dataset.id)}`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ status:event.target.value }) }); } catch (error) { alert(error.message); loadDashboard(); } });
+    document.getElementById('saveSite').onclick = async () => { try { await request('/api/site', { method:'PUT', headers:{'Content-Type':'application/json'}, body:document.getElementById('siteEditor').value }); document.getElementById('message').textContent = 'Saved.'; } catch (error) { document.getElementById('message').textContent = error.message; } };
+    document.getElementById('logout').onclick = async () => { await request('/api/admin/logout', { method:'POST' }); location.reload(); };
+    request('/api/orders').then(showDashboard).catch(() => {});
+  </script>
+</body>
+</html>
