@@ -7,10 +7,10 @@ const { URL } = require('url');
 
 const port = Number(process.env.PORT) || 3000;
 const adminPassword = process.env.ADMIN_PASSWORD || 'AquaMartin@2026';
+const sessionSecret = process.env.SESSION_SECRET || adminPassword;
 const root = __dirname;
 const contentFile = path.join(root, 'site.json');
 const database = new DatabaseSync(path.join(root, 'aquamartin.db'));
-const sessions = new Map();
 
 database.exec(`
   CREATE TABLE IF NOT EXISTS orders (
@@ -44,7 +44,12 @@ function cookies(request) {
 
 function isAdmin(request) {
   const token = cookies(request).am_admin;
-  return Boolean(token && sessions.has(token));
+  if (!token) return false;
+  const [payload, signature] = token.split('.');
+  if (!payload || !signature) return false;
+  const expectedSignature = crypto.createHmac('sha256', sessionSecret).update(payload).digest('hex');
+  if (signature.length !== expectedSignature.length || !crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature))) return false;
+  try { return Date.now() < JSON.parse(Buffer.from(payload, 'base64url').toString()).expires; } catch { return false; }
 }
 
 function requireAdmin(request, response) {
@@ -113,13 +118,13 @@ const server = http.createServer(async (request, response) => {
       const supplied = Buffer.from(String(body.password || ''));
       const expected = Buffer.from(adminPassword);
       if (supplied.length !== expected.length || !crypto.timingSafeEqual(supplied, expected)) return send(response, 401, { error: 'Incorrect password' });
-      const token = crypto.randomBytes(32).toString('hex');
-      sessions.set(token, Date.now());
+      const payload = Buffer.from(JSON.stringify({ expires:Date.now() + 8 * 60 * 60 * 1000, nonce:crypto.randomBytes(16).toString('hex') })).toString('base64url');
+      const signature = crypto.createHmac('sha256', sessionSecret).update(payload).digest('hex');
+      const token = `${payload}.${signature}`;
       response.setHeader('Set-Cookie', `am_admin=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=28800`);
       return send(response, 200, { ok: true });
     }
     if (url.pathname === '/api/admin/logout' && request.method === 'POST') {
-      sessions.delete(cookies(request).am_admin);
       response.setHeader('Set-Cookie', 'am_admin=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0');
       return send(response, 200, { ok: true });
     }
