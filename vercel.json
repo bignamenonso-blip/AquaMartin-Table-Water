@@ -2,11 +2,13 @@
   "version": 2,
   "builds": [
     { "src": "AquaMartin.html", "use": "@vercel/static" },
+    { "src": "admin.html", "use": "@vercel/static" },
     { "src": "server.js", "use": "@vercel/node" }
   ],
   "routes": [
     { "src": "/api/(.*)", "dest": "/server.js" },
     { "src": "/", "dest": "/AquaMartin.html" },
+    { "src": "/admin/?", "dest": "/admin.html" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/server.js" }
   ]
