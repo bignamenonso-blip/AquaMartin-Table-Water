@@ -11,21 +11,26 @@ const adminPassword = process.env.ADMIN_PASSWORD || defaultAdminPassword;
 const sessionSecret = process.env.SESSION_SECRET || adminPassword;
 const root = __dirname;
 const contentFile = path.join(root, 'site.json');
-const database = new DatabaseSync(path.join(root, 'aquamartin.db'));
-
-database.exec(`
-  CREATE TABLE IF NOT EXISTS orders (
-    id TEXT PRIMARY KEY,
-    name TEXT NOT NULL,
-    phone TEXT NOT NULL,
-    type TEXT NOT NULL,
-    address TEXT NOT NULL,
-    note TEXT NOT NULL DEFAULT '',
-    status TEXT NOT NULL DEFAULT 'Confirmed',
-    created TEXT NOT NULL,
-    items TEXT NOT NULL DEFAULT '[]'
-  )
-`);
+const databaseFile = process.env.VERCEL ? path.join('/tmp', 'aquamartin.db') : path.join(root, 'aquamartin.db');
+let database;
+function getDatabase() {
+  if (database) return database;
+  database = new DatabaseSync(databaseFile);
+  database.exec(`
+    CREATE TABLE IF NOT EXISTS orders (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      type TEXT NOT NULL,
+      address TEXT NOT NULL,
+      note TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'Confirmed',
+      created TEXT NOT NULL,
+      items TEXT NOT NULL DEFAULT '[]'
+    )
+  `);
+  return database;
+}
 
 function readJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
@@ -89,30 +94,30 @@ async function handler(request, response) {
       if (!order.name || !order.phone || !order.address) return send(response, 422, { error: 'Name, phone, and address are required' });
       const id = order.id || `AM-${String(Date.now()).slice(-5)}`;
       const created = order.created || new Date().toLocaleDateString();
-      database.prepare('INSERT INTO orders (id, name, phone, type, address, note, status, created, items) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').run(
+      getDatabase().prepare('INSERT INTO orders (id, name, phone, type, address, note, status, created, items) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').run(
         id, order.name, order.phone, order.type || 'Home', order.address, order.note || '', 'Confirmed', created, JSON.stringify(order.items || [])
       );
-      const saved = database.prepare('SELECT * FROM orders WHERE id = ?').get(id);
+      const saved = getDatabase().prepare('SELECT * FROM orders WHERE id = ?').get(id);
       return send(response, 201, orderFromRow(saved));
     }
     if (url.pathname === '/api/orders' && request.method === 'GET') {
       if (!requireAdmin(request, response)) return;
-      return send(response, 200, database.prepare('SELECT * FROM orders ORDER BY rowid DESC').all().map(orderFromRow));
+      return send(response, 200, getDatabase().prepare('SELECT * FROM orders ORDER BY rowid DESC').all().map(orderFromRow));
     }
     if (url.pathname.startsWith('/api/orders/') && request.method === 'GET') {
-      const order = database.prepare('SELECT id, type, status, created FROM orders WHERE id = ?').get(decodeURIComponent(url.pathname.split('/').pop()));
+      const order = getDatabase().prepare('SELECT id, type, status, created FROM orders WHERE id = ?').get(decodeURIComponent(url.pathname.split('/').pop()));
       if (!order) return send(response, 404, { error: 'Order not found' });
       return send(response, 200, order);
     }
     if (url.pathname.startsWith('/api/orders/') && request.method === 'PATCH') {
       if (!requireAdmin(request, response)) return;
       const id = decodeURIComponent(url.pathname.split('/').pop());
-      const order = database.prepare('SELECT * FROM orders WHERE id = ?').get(id);
+      const order = getDatabase().prepare('SELECT * FROM orders WHERE id = ?').get(id);
       if (!order) return send(response, 404, { error: 'Order not found' });
       const update = await requestBody(request);
       if (!['Confirmed', 'Prepared', 'On the way', 'Delivered'].includes(update.status)) return send(response, 422, { error: 'Invalid status' });
-      database.prepare('UPDATE orders SET status = ? WHERE id = ?').run(update.status, id);
-      return send(response, 200, orderFromRow(database.prepare('SELECT * FROM orders WHERE id = ?').get(id)));
+      getDatabase().prepare('UPDATE orders SET status = ? WHERE id = ?').run(update.status, id);
+      return send(response, 200, orderFromRow(getDatabase().prepare('SELECT * FROM orders WHERE id = ?').get(id)));
     }
     if (url.pathname === '/api/admin/login' && request.method === 'POST') {
       const body = await requestBody(request);
